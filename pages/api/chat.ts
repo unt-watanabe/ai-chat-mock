@@ -57,20 +57,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
     return res.status(400).json({ error: 'Message is required' });
   }
 
-  // APIキーがない場合はモック応答
   if (!process.env.GEMINI_API_KEY) {
-    const mockResponses = [
-      '申し訳ございませんが、現在はモックモードで動作しています。実際のAI応答を受け取るには、GEMINI_API_KEYを設定してください。',
-      'Gemini APIキーが設定されていないため、テスト応答を返しています。Google AI StudioでAPIキーを取得してください。',
-      'これはモック応答です。本物のGemini AIを使用するには、環境変数にGEMINI_API_KEYを設定してください。',
-    ];
-
-    const reply = mockResponses[Math.floor(Math.random() * mockResponses.length)];
-
-    return res.status(200).json({
-      reply,
-      usage: { prompt_tokens: 10, completion_tokens: 20, total_tokens: 30 },
-    });
+    return res.status(400).json({ error: 'GEMINI_API_KEY is required' });
   }
 
   try {
